@@ -220,19 +220,15 @@ function getWeekNumberByDate(date) {
  */
 function getNextFridayThe13th(date) {
   const year = date.getFullYear();
-  let month = date.getMonth();
+  let month = date.getDate() >= 13 ? date.getMonth() + 1 : date.getMonth();
+  let candidate = new Date(year, month, 13);
 
-  if (date.getDate() >= 13) {
+  while (candidate.getDay() !== 5) {
     month += 1;
+    candidate = new Date(year, month, 13);
   }
 
-  while (true) {
-    const candidate = new Date(year, month, 13);
-    if (candidate.getDay() === 5) {
-      return candidate;
-    }
-    month += 1;
-  }
+  return candidate;
 }
 
 /**
